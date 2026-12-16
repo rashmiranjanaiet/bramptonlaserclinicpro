@@ -1,3 +1,4 @@
+import CorridorDetail from './CorridorDetail';
 import { SPA, configureWall, mapSpaWall, mapVeneer } from './spaFinishes';
 import { useRef, useState, useCallback, useEffect, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
@@ -976,13 +977,14 @@ const DoorSection = ({
                     </mesh>
 
                     {/* === DOOR INTERIOR CORRIDOR + ROOM === */}
-                    {/* Always render, but pass showRoom prop for lazy loading giant room */}
-                    <RoomInterior
-                        label={label}
-                        showRoom={shouldRenderRoom}
-                        onReady={handleRoomReady}
-                        isExiting={isInsideRoom && isAnimating}
-                    />
+                    <CorridorDetail>
+                        <RoomInterior
+                            label={label}
+                            showRoom={shouldRenderRoom}
+                            onReady={handleRoomReady}
+                            isExiting={isInsideRoom && isAnimating}
+                        />
+                    </CorridorDetail>
 
                     {/* === DOOR PANEL (pivots for opening) === */}
                     {/* Pivot Z at 0.01 to be slightly behind frame but in front of wall if needed, or just flush */}
@@ -1074,30 +1076,32 @@ const DoorSection = ({
                 </group>
 
                 {/* SPATIAL AUDIO NODES (Attached slightly in front of the door) */}
-                <PositionalAudio
-                    ref={hoverAudioRef}
-                    url="/sounds/uchyleniedrzwi.mp3"
-                    distanceModel="exponential"
-                    rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
-                    refDistance={DOOR_AUDIO_SETTINGS.distance}
-                    loop={false}
-                />
-                <PositionalAudio
-                    ref={openAudioRef}
-                    url="/sounds/otwarciedrzwi.mp3"
-                    distanceModel="exponential"
-                    rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
-                    refDistance={DOOR_AUDIO_SETTINGS.distance}
-                    loop={false}
-                />
-                <PositionalAudio
-                    ref={closeAudioRef}
-                    url="/sounds/zamknieciedrzwi.mp3"
-                    distanceModel="exponential"
-                    rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
-                    refDistance={DOOR_AUDIO_SETTINGS.distance}
-                    loop={false}
-                />
+                <CorridorDetail>
+                    <PositionalAudio
+                        ref={hoverAudioRef}
+                        url="/sounds/uchyleniedrzwi.mp3"
+                        distanceModel="exponential"
+                        rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
+                        refDistance={DOOR_AUDIO_SETTINGS.distance}
+                        loop={false}
+                    />
+                    <PositionalAudio
+                        ref={openAudioRef}
+                        url="/sounds/otwarciedrzwi.mp3"
+                        distanceModel="exponential"
+                        rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
+                        refDistance={DOOR_AUDIO_SETTINGS.distance}
+                        loop={false}
+                    />
+                    <PositionalAudio
+                        ref={closeAudioRef}
+                        url="/sounds/zamknieciedrzwi.mp3"
+                        distanceModel="exponential"
+                        rolloffFactor={DOOR_AUDIO_SETTINGS.rolloff}
+                        refDistance={DOOR_AUDIO_SETTINGS.distance}
+                        loop={false}
+                    />
+                </CorridorDetail>
             </group>
         </group >
     );

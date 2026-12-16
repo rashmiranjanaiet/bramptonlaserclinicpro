@@ -32,18 +32,25 @@ test('every compact file has a full version with matching image dimensions', asy
     }
 });
 
-test('local media paths, published documents and study galleries resolve', () => {
+test('local media paths resolve', () => {
     const check = path => assert.ok(existsSync('public' + path), path);
     for (const file of ['../index.html', ...readdirSync('src', { recursive: true })]) {
         if (!/\.(jsx?|scss|html|json)$/.test(file)) continue;
         const source = readFileSync('src/' + file, 'utf8');
-        for (const [, path] of source.matchAll(/['"](\/[\w./-]+\.(?:webp|png|jpe?g|gif|mp[34]|pdf|woff2|ttf|svg))['"]/g)) check(path);
+        for (const [, path] of source.matchAll(/['"](\/[\w./-]+\.(?:webp|avif|png|jpe?g|gif|mp[34]|pdf|woff2?|ttf|svg))['"]/g)) check(path);
     }
+});
+
+test('the study catalogue matches the published files and all photos decode', async () => {
     const topics = JSON.parse(readFileSync('src/config/clinicalStudies.json', 'utf8'));
-    for (const topic of topics) {
-        for (const item of topic.items) check('/clinical-studies/pdf/' + item.file);
-        for (const group of topic.groups || []) {
-            for (const file of group.files) check('/clinical-studies/photos/' + file);
-        }
+    const papers = topics.flatMap(topic => topic.items.map(item => item.file));
+    const photos = topics.flatMap(topic => (topic.groups || []).flatMap(group => group.files));
+    const root = 'public/clinical-studies/';
+    for (const [dir, files] of [['pdf', papers], ['photos', photos]]) {
+        const published = readdirSync(root + dir).filter(name => !name.startsWith('.'));
+        assert.deepEqual(new Set(published), new Set(files), dir);
+    }
+    for (const file of photos) {
+        await sharp(root + 'photos/' + file).raw().toBuffer();
     }
 });

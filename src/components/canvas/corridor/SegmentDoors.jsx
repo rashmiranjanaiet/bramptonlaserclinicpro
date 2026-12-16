@@ -1,3 +1,4 @@
+import CorridorDetail from './CorridorDetail';
 import { useScene } from '../../../context/SceneContext';
 import { EXIT_OPEN_DISTANCE } from '../../../config/clinicTour';
 import { housePalette } from '../../../config/housePalette';
@@ -359,22 +360,24 @@ const SegmentDoors = ({
             })()}
 
             {/* SPATIAL AUDIO NODES */}
-            <PositionalAudio
-                ref={openAudioRef}
-                url="/sounds/otwarciedrzwi.mp3"
-                distanceModel="exponential"
-                rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
-                refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}
-                loop={false}
-            />
-            <PositionalAudio
-                ref={closeAudioRef}
-                url="/sounds/zamknieciedrzwi.mp3"
-                distanceModel="exponential"
-                rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
-                refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}
-                loop={false}
-            />
+            <CorridorDetail>
+                <PositionalAudio
+                    ref={openAudioRef}
+                    url="/sounds/otwarciedrzwi.mp3"
+                    distanceModel="exponential"
+                    rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
+                    refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}
+                    loop={false}
+                />
+                <PositionalAudio
+                    ref={closeAudioRef}
+                    url="/sounds/zamknieciedrzwi.mp3"
+                    distanceModel="exponential"
+                    rolloffFactor={SEGMENT_DOOR_AUDIO_SETTINGS.rolloff}
+                    refDistance={SEGMENT_DOOR_AUDIO_SETTINGS.distance}
+                    loop={false}
+                />
+            </CorridorDetail>
         </group>
     );
 };

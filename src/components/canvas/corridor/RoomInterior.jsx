@@ -28,6 +28,15 @@ const SUBTITLES = {
 // Naturalny kafelek listwy: 1582x94px przy wysokości 0.15 → ~2.524 units szerokości
 const NATURAL_TILE_W = (1582 / 94) * 0.15;
 
+const passageTextures = [
+    FINISHES.floor, WALL_ART.passage.url, FINISHES.ceiling, '/textures/corridor/texturadoprogow.webp',
+];
+
+function configurePassage([floor, , ceiling]) {
+    configureFinish(floor);
+    configureFinish(ceiling);
+}
+
 /**
  * RoomInterior Component
  *
@@ -39,11 +48,8 @@ const RoomInterior = memo(({ label, showRoom, onReady, isExiting }) => {
     const halfDepth = corridorDepth / 2;
     const roomZ = -corridorDepth - roomDepth / 2;
 
-    // Load corridor textures
-    const floorTex = useTexture(FINISHES.floor, configureFinish);
-    const wallTexSrc = useTexture(WALL_ART.passage.url);
-    const ceilTex = useTexture(FINISHES.ceiling, configureFinish);
-    const bbTexSrc = useTexture('/textures/corridor/texturadoprogow.webp');
+    // Request the four shared passage maps together when the visitor enters.
+    const [floorTex, wallTexSrc, ceilTex, bbTexSrc] = useTexture(passageTextures, configurePassage);
 
     // Memoize textured materials for mini-corridor
     const materials = useMemo(() => {

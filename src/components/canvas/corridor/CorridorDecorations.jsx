@@ -1,3 +1,4 @@
+import CorridorDetail from './CorridorDetail';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCursor, useTexture } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
@@ -145,11 +146,15 @@ const CorridorDecorations = ({ segmentLength, zOffset, corridorWidth = 4, corrid
             <ConsoleTable position={[-wallX + .39, floorY, zOffset - 35]} />
 
             {portraits.map(frame => (
-                <WallArt key={frame.offset} frame={frame} zOffset={zOffset} wallX={wallX}
-                    ceilingY={ceilingY} setCameraOverride={setCameraOverride} />
+                <CorridorDetail key={frame.offset}>
+                    <WallArt frame={frame} zOffset={zOffset} wallX={wallX}
+                        ceilingY={ceilingY} setCameraOverride={setCameraOverride} />
+                </CorridorDetail>
             ))}
 
-            <SpaCabinet position={[wallX - .315, floorY, zOffset - 51]} />
+            <CorridorDetail>
+                <SpaCabinet position={[wallX - .315, floorY, zOffset - 51]} />
+            </CorridorDetail>
 
             <group position={[-wallX + 0.95, floorY, zOffset - 52]} rotation={[0, Math.PI / 4, 0]}>
                 <CherryBlossomTree />

@@ -74,7 +74,7 @@ function Petals({ motion }) {
 export default function EntranceDoors({ position, onComplete, ready }) {
     const { camera, size } = useThree();
     const { play } = useAudio();
-    const { initialRoom } = useScene();
+    const { initialRoom, beginEntrance } = useScene();
     const { unlockAchievement } = useAchievements();
     const photo = useTexture(entrancePhoto);
     const parts = useMemo(() => buildEntrance(), []);
@@ -117,6 +117,7 @@ export default function EntranceDoors({ position, onComplete, ready }) {
     const enter = useCallback(event => {
         if (event?.stopPropagation) event.stopPropagation();
         if (!ready || flight.current) return;
+        beginEntrance();
         if (initialRoom) prepareRoom(initialRoom);
         // Fetch the first slides during the walk through the front door.
         preload('/clinic-icon.png', { as: 'image' });
@@ -134,7 +135,7 @@ export default function EntranceDoors({ position, onComplete, ready }) {
             .to(camera.rotation, {y:0, duration:.8, ease:'power2.inOut'}, .3)
             .to(camera.position, {z: ENTRY_Z, y:.2, x:0, duration:1.8, ease:'power2.inOut'}, .3)
             .to(camera, {zoom:1, duration:1.3, ease:'power2.inOut', onUpdate:() => camera.updateProjectionMatrix()}, .3);
-    }, [camera,onComplete,ready,unlockAchievement,play,initialRoom]);
+    }, [camera,onComplete,ready,unlockAchievement,play,initialRoom,beginEntrance]);
 
     useEffect(() => {
         const key = e => {

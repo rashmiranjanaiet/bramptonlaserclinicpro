@@ -10,7 +10,9 @@ export const SceneProvider = ({ children, startAtExit = false }) => {
     const [initialRoom] = useState(getInitialRoomFromUrl);
 
     const [currentRoom, setCurrentRoom] = useState(null); // null = corridor, 'about', 'portfolio', etc.
-    const [hasEntered, setHasEntered] = useState(startAtExit);
+    const [entrancePhase, setEntrancePhase] = useState(startAtExit ? 'inside' : 'outside');
+    const entranceStarted = entrancePhase !== 'outside';
+    const hasEntered = entrancePhase === 'inside';
     const [exitRequested, setExitRequested] = useState(false); // Signal to request exit from room
     const [overlayContent, setOverlayContent] = useState(null); // Content for overlay (Studio monitor etc)
 
@@ -53,8 +55,12 @@ export const SceneProvider = ({ children, startAtExit = false }) => {
         setExitRequested(false);
     }, []);
 
+    const beginEntrance = useCallback(() => {
+        setEntrancePhase('opening');
+    }, []);
+
     const markEntered = useCallback(() => {
-        setHasEntered(true);
+        setEntrancePhase('inside');
     }, []);
 
     const openOverlay = useCallback((content) => {
@@ -135,6 +141,8 @@ export const SceneProvider = ({ children, startAtExit = false }) => {
         setAtExit,
         approachExit,
         currentRoom,
+        entranceStarted,
+        beginEntrance,
         hasEntered,
         exitRequested,
         overlayContent, // Exposed
@@ -165,6 +173,8 @@ export const SceneProvider = ({ children, startAtExit = false }) => {
         initialRoom,
         atExit,
         currentRoom,
+        entranceStarted,
+        beginEntrance,
         hasEntered,
         exitRequested,
         overlayContent,

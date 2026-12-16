@@ -37,4 +37,8 @@ The site chooses one media version per visit. It uses compact files for data sav
 
 Place a compact image or video in `src/media-lite/` at the same relative path as its counterpart in `public/`. Keep image dimensions and transparency consistent for 3D texture coordinates. Use `mediaUrl('/path/to/file.webp')` from `src/config/media.js` for both preload and display. Files without a compact version use their public URL. Vite bundles both sizes and the browser fetches the selected version on demand.
 
-Run `node --test tests/media.test.mjs` to check media references, image dimensions and network selection. The original source media is available in Git at `e01a52e`.
+The entrance loads the surfaces visible through the glass first. Opening the doors starts loading the artwork, side passages and spatial sound effects. Each group loads independently.
+
+Study galleries use full-dimension AVIF photos. Keep their filenames in sync with `src/config/clinicalStudies.json` and `src/config/galleryTreatments.json`. Six studies have compressed embedded images for web viewing. Use the [original PDFs](https://github.com/rashmiranjanaiet/bramptonlaserclinicpro/tree/040c8c7/public/clinical-studies/pdf) for high-resolution print work.
+
+Run `node --test tests/media.test.mjs` to check media references, study photo decoding, image dimensions and network selection. The original source media is available in Git at `e01a52e`.

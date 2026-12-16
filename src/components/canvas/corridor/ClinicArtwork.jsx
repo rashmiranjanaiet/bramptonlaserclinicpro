@@ -5,9 +5,7 @@ import * as THREE from 'three';
 import { mediaUrl } from '../../../config/media';
 
 const MASK_SHEET = mediaUrl('/textures/corridor/spa/chocolate-mask.webp');
-const FACIAL_PHOTO = '/clinical-studies/photos/16-5.jpg';
-useLoader.preload(THREE.ImageLoader, MASK_SHEET);
-useLoader.preload(THREE.ImageLoader, FACIAL_PHOTO);
+const FACIAL_PHOTO = '/clinical-studies/photos/16-5.avif';
 
 // Inset, relief and reflected light across a rail. The corridor has no real-time lights.
 const moulding = [
