@@ -8,7 +8,8 @@ import { prepareRoom } from '../rooms/roomModules';
 import { useAudio } from '../../../context/AudioManager';
 import { useAchievements } from '../../../context/AchievementsContext';
 import { preload } from 'react-dom';
-import { clinicScenes, ENTRANCE_PHOTO, ENTRY_Z } from '../../../config/clinicTour';
+import { entrancePhoto } from '../../../config/media';
+import { clinicScenes, ENTRY_Z } from '../../../config/clinicTour';
 import { UNIT, DISTANCE, origin, buildEntrance } from './clinicFacade';
 import { entranceLighting } from './entranceLighting';
 
@@ -75,7 +76,7 @@ export default function EntranceDoors({ position, onComplete, ready }) {
     const { play } = useAudio();
     const { initialRoom } = useScene();
     const { unlockAchievement } = useAchievements();
-    const photo = useTexture(ENTRANCE_PHOTO);
+    const photo = useTexture(entrancePhoto);
     const parts = useMemo(() => buildEntrance(), []);
     const material = useMemo(() => entranceLighting(photo), [photo]);
     const glass = useMemo(() => entranceLighting(photo, material.uniforms), [photo, material]);
@@ -118,7 +119,7 @@ export default function EntranceDoors({ position, onComplete, ready }) {
         if (!ready || flight.current) return;
         if (initialRoom) prepareRoom(initialRoom);
         // Fetch the first slides during the walk through the front door.
-        preload('/images/clinic/logo.png', { as: 'image' });
+        preload('/clinic-icon.png', { as: 'image' });
         preload('/images/clinic/pose-0.webp', { as: 'image' });
         preload('/images/clinic/pose-1.webp', { as: 'image' });
         preload('/images/clinic/' + clinicScenes[1].photo + '.webp', { as: 'image' });

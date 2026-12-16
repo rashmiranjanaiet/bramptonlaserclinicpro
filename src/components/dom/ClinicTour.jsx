@@ -29,7 +29,7 @@ function Presenter({ scene, index }) {
 function Welcome() {
     return (
         <header className="clinic-welcome">
-            <div className="clinic-emblem"><img src="/images/clinic/logo.png" alt="" /></div>
+            <div className="clinic-emblem"><img src="/clinic-icon.png" alt="" /></div>
             <h2><span>Brampton</span>{' '}<em>Laser Clinic</em></h2>
         </header>
     );
@@ -42,7 +42,7 @@ function Service({ scene }) {
                 style={{ objectPosition: scene.focus }} alt="" draggable="false" decoding="async" />
             <article className="clinic-copy">
                 <div className="clinic-brand">
-                    <img src="/images/clinic/logo.png" alt="" />
+                    <img src="/clinic-icon.png" alt="" />
                     Brampton Laser Clinic
                 </div>
                 <h2>

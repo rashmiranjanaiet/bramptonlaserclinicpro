@@ -1,7 +1,7 @@
+import { pricePhoto } from '../../../../config/media';
 import { useRef, useEffect } from 'react';
 import './priceFlight.scss';
 
-const photo = (file) => '/images/prices/' + file;
 const count = (group) => (group.facial ? 4 : 6);
 const format = (value) => '$' + value.toLocaleString('en-CA');
 
@@ -54,8 +54,8 @@ export default function RateTable({ group, close }) {
                     availability.
                 </p>
                 <div className="flight-split" aria-hidden="true">
-                    <img src={photo(group.image)} alt="" />
-                    <img src={photo(group.image)} alt="" />
+                    <img src={pricePhoto(group.image)} alt="" />
+                    <img src={pricePhoto(group.image)} alt="" />
                 </div>
             </div>
         </dialog>

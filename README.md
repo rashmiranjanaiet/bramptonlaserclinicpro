@@ -30,3 +30,11 @@ Serve the contents of `dist/` at the site root. Configure the host to serve `ind
 - `public/clinic-icon.png` supplies the tab icon. The welcome artwork is in `public/images/clinic/welcome.webp`.
 
 The tour runs without API keys. Analytics is optional and uses `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` when configured.
+
+## Adaptive media
+
+The site chooses one media version per visit. It uses compact files for data saving, 3G or slower links, and speeds up to 5 Mbps. The choice uses browser connection information and the measured transfer time of the initial JavaScript file. With no usable speed information it defaults to compact. No separate speed test runs.
+
+Place a compact image or video in `src/media-lite/` at the same relative path as its counterpart in `public/`. Keep image dimensions and transparency consistent for 3D texture coordinates. Use `mediaUrl('/path/to/file.webp')` from `src/config/media.js` for both preload and display. Files without a compact version use their public URL. Vite bundles both sizes and the browser fetches the selected version on demand.
+
+Run `node --test tests/media.test.mjs` to check media references, image dimensions and network selection. The original source media is available in Git at `e01a52e`.

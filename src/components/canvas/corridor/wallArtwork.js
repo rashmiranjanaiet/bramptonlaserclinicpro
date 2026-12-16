@@ -1,12 +1,7 @@
 // Each painting has a slightly different rail height, measured from the top.
 // Match the gold line across corners without moving any of the wall meshes.
 export const WALL_ART = {
-    gallery: { url: '/textures/corridor/walls/gallery.webp', rail: 0.736 },
-    studio:  { url: '/textures/corridor/walls/studio.webp',  rail: 0.711 },
-    about:   { url: '/textures/corridor/walls/about.webp',   rail: 0.715 },
-    contact: { url: '/textures/corridor/walls/contact.webp', rail: 0.733 },
     passage: { url: '/textures/corridor/walls/passage.webp', rail: 0.711 },
-    finale:  { url: '/textures/corridor/walls/finale.webp',  rail: 0.700 },
 };
 
 const RAIL_FROM_TOP = 0.705;

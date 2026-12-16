@@ -142,22 +142,22 @@
       },
       "examples": [
         {
-          "photo": "/treatments/fac1.jpg",
+          "photo": "/clinical-studies/photos/14-13.jpg",
           "title": "Upper lip",
           "credit": "Sean Doherty, MD"
         },
         {
-          "photo": "/treatments/arm1.jpg",
+          "photo": "/clinical-studies/photos/14-0.jpg",
           "title": "Arm",
           "credit": "Sean Doherty, MD"
         },
         {
-          "photo": "/treatments/thro1.jpg",
+          "photo": "/clinical-studies/photos/14-20.jpg",
           "title": "Hair reduction example",
           "credit": "Rafael Schulze, MD"
         },
         {
-          "photo": "/treatments/img1.jpg",
+          "photo": "/clinical-studies/photos/13-19.jpg",
           "title": "Back",
           "credit": "Sean Doherty, MD"
         }
@@ -224,37 +224,37 @@
       },
       "examples": [
         {
-          "photo": "/treatments/skin_rej1.jpg",
+          "photo": "/clinical-studies/photos/14-14.jpg",
           "title": "Photofacial · pigmentation",
           "credit": "Haneef Alibhai, MD",
           "ratio": "409 / 298"
         },
         {
-          "photo": "/treatments/skin_rej2.jpg",
+          "photo": "/clinical-studies/photos/14-15.jpg",
           "title": "Photofacial · redness",
           "credit": "Sean Doherty, MD",
           "ratio": "409 / 270"
         },
         {
-          "photo": "/treatments/skin_rej3.jpg",
+          "photo": "/clinical-studies/photos/14-16.jpg",
           "title": "Pigmented lesion",
           "credit": "Amir Bajoghli, MD",
           "ratio": "406 / 480"
         },
         {
-          "photo": "/treatments/skin_rej4.jpg",
+          "photo": "/clinical-studies/photos/14-17.jpg",
           "title": "Pigmented lesions · hands",
           "credit": "Sean Doherty, MD",
           "ratio": "409 / 442"
         },
         {
-          "photo": "/treatments/skin_rej5.jpg",
+          "photo": "/clinical-studies/photos/14-18.jpg",
           "title": "Vascular lesion · cheek",
           "credit": "Randall Coverman, MD",
           "ratio": "408 / 298"
         },
         {
-          "photo": "/treatments/skin_rej6.jpg",
+          "photo": "/clinical-studies/photos/14-19.jpg",
           "title": "Vascular lesion · chin",
           "credit": "Michael Sinclair, MD",
           "ratio": "409 / 256"
@@ -326,25 +326,25 @@
       ],
       "examples": [
         {
-          "photo": "/treatments/facial1.jpg",
+          "photo": "/clinical-studies/photos/13-2.jpg",
           "title": "Vascular lesion · example one",
           "credit": "Haneef Alibhai, MD",
           "ratio": "413 / 160"
         },
         {
-          "photo": "/treatments/facial2.jpg",
+          "photo": "/clinical-studies/photos/13-3.jpg",
           "title": "Vascular lesion · example two",
           "credit": "Sean Doherty, MD",
           "ratio": "412 / 160"
         },
         {
-          "photo": "/treatments/facial3.jpg",
+          "photo": "/clinical-studies/photos/13-4.jpg",
           "title": "Vascular lesion · example three",
           "credit": "Amir Bajoghli, MD",
           "ratio": "412 / 160"
         },
         {
-          "photo": "/treatments/facial4.jpg",
+          "photo": "/clinical-studies/photos/13-5.jpg",
           "title": "Vascular lesion · example four",
           "credit": "Sean Doherty, MD",
           "ratio": "412 / 160"
@@ -389,7 +389,7 @@
           "text": "A lash lift curls and raises your natural lashes for a more open looking lash line."
         }
       ],
-      "detail": "/treatments/gall-11.jpg"
+      "detail": "/clinical-studies/photos/13-15.jpg"
     },
     "lash-extensions": {
       "hero": [
@@ -402,7 +402,7 @@
           "text": "Lash extensions can add length and fullness to create a subtle or more defined eye look."
         }
       ],
-      "detail": "/treatments/gall-12.jpg"
+      "detail": "/clinical-studies/photos/13-16.jpg"
     },
     "microblading": {
       "hero": [
@@ -415,46 +415,46 @@
           "text": "Microblading is listed by the clinic as a semi permanent eyebrow shaping service."
         }
       ],
-      "detail": "/treatments/gall-13.jpg"
+      "detail": "/clinical-studies/photos/13-17.jpg"
     },
     "dermaloca-facials": {
       "hero": [
-        "/treatments/facial.jpg"
+        "/clinical-studies/photos/15-9.jpg"
       ],
       "facials": [
         {
           "name": "Hydration Facial",
           "minutes": 60,
           "price": 60,
-          "image": "/treatments/f1.jpg",
+          "image": "/clinical-studies/photos/16-5.jpg",
           "description": "A gentle beauty break personalized to the needs of your skin. The clinic describes a refreshed, re-energized complexion."
         },
         {
           "name": "Deep Cleansing Facial",
           "minutes": 75,
           "price": 75,
-          "image": "/treatments/f2.jpg",
+          "image": "/clinical-studies/photos/16-6.jpg",
           "description": "A personalized facial focused on cleansing and helping skin feel balanced."
         },
         {
           "name": "Acne Facial",
           "minutes": 75,
           "price": 75,
-          "image": "/treatments/f5.jpg",
+          "image": "/clinical-studies/photos/16-9.jpg",
           "description": "Deep cleansing and exfoliation followed by extractions, massage and a concentrated serum."
         },
         {
           "name": "Age-Defying Facial",
           "minutes": 75,
           "price": 90,
-          "image": "/treatments/f3.jpg",
+          "image": "/clinical-studies/photos/16-7.jpg",
           "description": "A facial designed to address the appearance of fine lines and uneven tone."
         },
         {
           "name": "Men’s Facial",
           "minutes": 60,
           "price": 60,
-          "image": "/treatments/f4.jpg",
+          "image": "/clinical-studies/photos/16-8.jpg",
           "description": "Deep cleansing, exfoliation and extractions followed by a hand and shoulder massage and customized masque."
         }
       ]

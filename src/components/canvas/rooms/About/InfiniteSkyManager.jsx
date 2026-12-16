@@ -1,3 +1,4 @@
+import { pricePhoto } from '../../../../config/media';
 import { Suspense, useState, useRef, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Text, PositionalAudio, useTexture, Image, RoundedBox, useCursor } from '@react-three/drei';
@@ -11,8 +12,8 @@ import { useAudio } from '../../../../context/AudioManager';
 import { SKILL_BALLOONS } from '../../../../config/skillIcons';
 import prices from '../../../../config/priceList.json';
 
-useTexture.preload('/images/prices/sunset.webp');
-useTexture.preload('/images/prices/hero.webp');
+useTexture.preload(pricePhoto('sunset.webp'));
+useTexture.preload(pricePhoto('hero.webp'));
 
 const _tempVec3 = new THREE.Vector3();
 const BALLOON_AUDIO_SETTINGS = { volume: 1, distance: 2, rolloff: 2 };
@@ -149,7 +150,7 @@ function SkyText({ children, ...props }) {
 }
 
 const IntroMilestone = ({ z, scrollProgressRef }) => {
-    const portrait = useTexture('/images/prices/hero.webp', setSRGB);
+    const portrait = useTexture(pricePhoto('hero.webp'), setSRGB);
     // Refs for all animated elements
     const groupRef = useRef();
     const titleRef = useRef();
@@ -247,7 +248,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
 
 // Distant card photos can download while the visitor flies past the intro.
 function PricePhoto({ section }) {
-    const map = useTexture('/images/prices/' + section.image, setSRGB);
+    const map = useTexture(pricePhoto(section.image), setSRGB);
     return <Image texture={map} position={[0, 0.44, 0.135]} scale={[3.14, 1.67]}
         radius={0.13} transparent toneMapped={false} />;
 }

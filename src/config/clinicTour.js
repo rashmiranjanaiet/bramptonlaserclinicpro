@@ -67,7 +67,6 @@ export function moveInCorridor(z, distance) {
 }
 
 export const EXIT_OPEN_DISTANCE = 7.5;
-export const ENTRANCE_PHOTO = '/textures/entrance/champagne-clinic.webp';
 export const SECOND_DOOR_URL = '/#second-door';
 
 

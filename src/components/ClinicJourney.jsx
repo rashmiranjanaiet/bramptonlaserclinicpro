@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { preload } from 'react-dom';
-import { ENTRANCE_PHOTO, SECOND_DOOR_URL } from '../config/clinicTour';
+import { entrancePhoto, welcomeArt } from '../config/media';
+import { SECOND_DOOR_URL } from '../config/clinicTour';
 import '../styles/ClinicJourney.scss';
 
 const Clinic = lazy(() => import('../App'));
@@ -11,9 +12,9 @@ const initialView = directVisit ? 'web' : location.hash === '#second-door' ? 'do
 
 // Give the welcome screen and entrance a head start while WebGL loads.
 if (!directVisit) {
-    preload('/images/clinic/welcome.webp', { as: 'image', fetchPriority: 'high' });
+    preload(welcomeArt, { as: 'image', fetchPriority: 'high' });
     if (initialView === 'entrance') {
-        preload(ENTRANCE_PHOTO, { as: 'image', crossOrigin: 'anonymous', fetchPriority: 'high' });
+        preload(entrancePhoto, { as: 'image', crossOrigin: 'anonymous', fetchPriority: 'high' });
     }
 }
 
@@ -57,7 +58,7 @@ export default function ClinicJourney() {
     }, []);
 
     return <>
-        <div className="journey-clinic" inert={web}>
+        <div className="journey-clinic" inert={web} style={{ '--welcome-art': 'url("' + welcomeArt + '")' }}>
             {clinicRequested && <Suspense fallback={directVisit ? null : <div className="preloader__preview" />}>
                 <Clinic web={web} view={view} directVisit={directVisit} onReady={onReady} openWeb={openWeb} />
             </Suspense>}

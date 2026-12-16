@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { useCursor } from '@react-three/drei';
 import { useLoader } from '@react-three/fiber';
 import * as THREE from 'three';
+import { mediaUrl } from '../../../config/media';
 
-const MASK_SHEET = '/textures/corridor/spa/chocolate-mask.webp';
-const FACIAL_PHOTO = '/treatments/f1.jpg';
+const MASK_SHEET = mediaUrl('/textures/corridor/spa/chocolate-mask.webp');
+const FACIAL_PHOTO = '/clinical-studies/photos/16-5.jpg';
 useLoader.preload(THREE.ImageLoader, MASK_SHEET);
 useLoader.preload(THREE.ImageLoader, FACIAL_PHOTO);
 

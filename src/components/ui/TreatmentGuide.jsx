@@ -1,3 +1,4 @@
+import { mediaUrl } from '../../config/media';
 import { createElement, useEffect, useRef, useState } from 'react';
 import catalog from '../../config/galleryTreatments.json';
 import studies from '../../config/clinicalStudies.json';
@@ -140,7 +141,7 @@ function TreatmentMedia({ guide, name }) {
                 {guide.hero.map((src, index) => (
                     <img
                         key={src}
-                        src={src}
+                        src={mediaUrl(src)}
                         alt={name + (guide.hero.length > 1 ? ' photo ' + (index + 1) : '')}
                         loading="lazy"
                     />
@@ -204,7 +205,7 @@ export default function TreatmentGuide({ index, onClose, website = false }) {
                 aria-label={service.name + ' details'}
             >
                 <section className="treatment-intro">
-                    <img className="treatment-photo" src={service.photo} alt={service.name} />
+                    <img className="treatment-photo" src={mediaUrl(service.photo)} alt={service.name} />
                     <div>
                         <span className="treatment-kicker">Brampton Laser Clinic</span>
                         <h1>

@@ -1,3 +1,4 @@
+import { mediaUrl } from '../../../../config/media';
 import { useEffect, useState } from 'react';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
@@ -17,7 +18,7 @@ export default function useStudioVideo(active) {
         video.muted = true;
         video.loop = true;
         video.playsInline = true;
-        video.src = '/clinical-studies/rose-loop.mp4';
+        video.src = mediaUrl('/clinical-studies/rose-loop.mp4');
         const texture = new THREE.VideoTexture(video);
         texture.colorSpace = THREE.SRGBColorSpace;
         function play() {

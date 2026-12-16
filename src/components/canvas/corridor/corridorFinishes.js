@@ -3,7 +3,6 @@ import { BufferAttribute, MirroredRepeatWrapping, SRGBColorSpace } from 'three';
 export const FINISHES = {
     floor: '/textures/corridor/finishes/parquet.webp',
     ceiling: '/textures/corridor/finishes/plaster.webp',
-    light: '/textures/corridor/finishes/opal.webp',
 };
 
 const TILE_WIDTH = 7;

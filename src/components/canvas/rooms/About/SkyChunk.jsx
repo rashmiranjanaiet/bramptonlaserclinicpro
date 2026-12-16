@@ -1,3 +1,4 @@
+import { pricePhoto } from '../../../../config/media';
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
@@ -127,7 +128,7 @@ const Cloud = ({
     // Store base position for animation
     const basePosition = useRef(position);
 
-    const texture = useTexture('/images/prices/sunset.webp');
+    const texture = useTexture(pricePhoto('sunset.webp'));
     const [x, y, w, h, aspectRatio] = CLOUD_TEXTURES[textureIndex];
     const uniforms = useMemo(() => ({
         atlas: { value: texture },
