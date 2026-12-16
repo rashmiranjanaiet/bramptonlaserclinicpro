@@ -127,7 +127,7 @@ const Cloud = ({
     // Store base position for animation
     const basePosition = useRef(position);
 
-    const texture = useTexture('/images/prices/sunset.png');
+    const texture = useTexture('/images/prices/sunset.webp');
     const [x, y, w, h, aspectRatio] = CLOUD_TEXTURES[textureIndex];
     const uniforms = useMemo(() => ({
         atlas: { value: texture },

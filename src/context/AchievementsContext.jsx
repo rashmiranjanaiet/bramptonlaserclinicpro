@@ -1,6 +1,15 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import { useAudio } from './AudioManager';
-import posthog from 'posthog-js';
+
+const analytics = import.meta.env.VITE_POSTHOG_KEY
+    ? import('posthog-js').then(({ default: client }) => {
+        client.init(import.meta.env.VITE_POSTHOG_KEY, {
+            api_host: import.meta.env.VITE_POSTHOG_HOST,
+            person_profiles: 'identified_only',
+        });
+        return client;
+    }).catch(() => null)
+    : null;
 
 const AchievementsContext = createContext();
 
@@ -126,10 +135,10 @@ export const AchievementsProvider = ({ children }) => {
             // Send event to PostHog
             const achievementData = ACHIEVEMENTS[id];
             if (achievementData) {
-                posthog.capture('achievement_unlocked', {
+                analytics?.then(client => client?.capture('achievement_unlocked', {
                     achievement_id: id,
                     achievement_title: achievementData.title,
-                });
+                }));
             }
 
             // Trigger sound effect

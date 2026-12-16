@@ -7,7 +7,7 @@
     z-index: $z-preloader;
     overflow: hidden;
     --art-height: min(100dvh, 61vw);
-    --welcome-art: url('/images/clinic/welcome.png');
+    --welcome-art: url('/images/clinic/welcome.webp');
     @media (orientation: portrait) { --art-height: 69vw; }
     @media (min-aspect-ratio: 2/1) { --art-height: min(50vw, 116dvh); }
 }

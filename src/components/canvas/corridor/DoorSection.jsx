@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import DoorPlaque from './DoorPlaque';
 import { clinicLabels } from '../../../config/clinicLabels';
+import { prepareRoom } from '../rooms/roomModules';
 import RoomInterior from './RoomInterior';
 import '../shaders/RevealMaterial'; // Registers alpha-discard reveal shader
 import { useScene } from '../../../context/SceneContext';
@@ -349,6 +350,8 @@ const DoorSection = ({
             return;
         }
 
+        prepareRoom(doorId);
+
         // Reset cursor on transition
         document.body.style.cursor = "auto";
 
@@ -478,7 +481,7 @@ const DoorSection = ({
                 }, 8000);
             }
         });
-    }, [camera, side, isOpen, isAnimating, setCameraOverride, isFastTeleport]);
+    }, [camera, side, isOpen, isAnimating, setCameraOverride, isFastTeleport, doorId]);
 
     const openDoor = useCallback((fastMode = false) => {
         if (!doorRef.current) return;
@@ -776,6 +779,7 @@ const DoorSection = ({
     // Handle hover effects
     const handlePointerEnter = () => {
         if (isOpen || isAnimating) return;
+        prepareRoom(doorId);
         setIsHovered(true);
         document.body.style.cursor = "pointer";
 

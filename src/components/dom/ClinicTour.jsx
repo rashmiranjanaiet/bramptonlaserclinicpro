@@ -99,7 +99,7 @@ export default function ClinicTour({ step, controls }) {
                 {step !== null && (step === 0 ? 'Scroll to explore our services.' :
                     `${step} of ${LAST_SERVICE}. ${clinicScenes[step].title || ''} ${clinicScenes[step].accent}. ${clinicScenes[step].description}`)}
             </div>
-            {clinicScenes.map((scene, index) => (
+            {clinicScenes.map((scene, index) => step !== null && Math.abs(step - index) <= 1 && (
                 <div key={scene.photo || 'welcome'} className="clinic-scene" data-index={index}
                     data-photo={scene.side} data-active={step === index} inert={step !== index}>
                     {index === 0 ? <Welcome /> : <Service scene={scene} />}

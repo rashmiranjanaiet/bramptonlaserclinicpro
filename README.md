@@ -27,6 +27,6 @@ Serve the contents of `dist/` at the site root. Configure the host to serve `ind
 - `src/config/` holds the treatment catalogue, clinic links, published prices and study references.
 - `src/components/canvas/` contains the entrance, hallway and rooms.
 - `src/components/canvas/rooms/Gallery/rooftop.scss` controls the white fade around the photos. The nine photos share a 3 × 3 image in `public/textures/gallery/rooftop/services.webp`.
-- `public/clinic-icon.png` supplies the tab icon. The welcome artwork is in `public/images/clinic/welcome.png`.
+- `public/clinic-icon.png` supplies the tab icon. The welcome artwork is in `public/images/clinic/welcome.webp`.
 
 The tour runs without API keys. Analytics is optional and uses `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST` when configured.

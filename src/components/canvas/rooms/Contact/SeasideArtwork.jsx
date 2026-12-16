@@ -4,7 +4,8 @@ import * as THREE from 'three';
 
 // Share one illustration. Coordinates are pixels from the top left, so no
 // controls, signs or stationary copies of the clouds end up in the sky.
-const ART = '/textures/contact/seaside.png';
+const ART = '/textures/contact/seaside.webp';
+useTexture.preload(ART);
 const WIDTH = 1269;
 const HEIGHT = 1239;
 const SKY = [107, 12, 620, 225];

@@ -17,13 +17,9 @@ export default function Preloader({ onComplete, ready }) {
         const progress = { value: 0 };
         const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let target = 0;
-        let sceneReady = false;
-        let pending = false;
         let exit;
         const original = {
-            onStart: manager.onStart,
             onProgress: manager.onProgress,
-            onLoad: manager.onLoad,
         };
 
         function reveal() {
@@ -32,20 +28,19 @@ export default function Preloader({ onComplete, ready }) {
             exit.to(meter.current, { opacity: 0, duration: .2 }, .1);
             if (!reduced) {
                 const [left, right] = root.querySelectorAll('.preloader__half');
-                const slide = { duration: 1.8, ease: 'power3.inOut' };
+                const slide = { duration: 1.2, ease: 'power3.inOut' };
                 exit.to(left, { ...slide, xPercent: -100 }, .1)
                     .to(right, { ...slide, xPercent: 100 }, .1);
             }
-            exit.to(root, { opacity: 0, duration: reduced ? .15 : .5 }, reduced ? .15 : 1.4);
+            exit.to(root, { opacity: 0, duration: reduced ? .15 : .35 }, reduced ? .15 : .95);
         }
 
         function advance(next) {
             if (exit || next <= target) return;
             target = next;
-            const delta = next - progress.value;
             gsap.to(progress, {
                 value: next,
-                duration: reduced ? .08 : delta > 60 ? 1.5 : delta > 30 ? 1 : delta > 10 ? .6 : .4,
+                duration: reduced ? .08 : next === 100 ? .18 : .32,
                 ease: 'power2.out',
                 overwrite: true,
                 onUpdate() {
@@ -60,25 +55,12 @@ export default function Preloader({ onComplete, ready }) {
             });
         }
 
-        // Wait for both texture loading and the first compiled 3D frame. Cached
-        // assets can finish before React subscribes to the loading manager.
-        manager.onStart = (...args) => {
-            pending = true;
-            original.onStart?.(...args);
-        };
+        // Track progress, but only the first visible frame gates the reveal.
         manager.onProgress = (url, loaded, total) => {
             if (total) advance(85 * loaded / total);
             original.onProgress?.(url, loaded, total);
         };
-        manager.onLoad = () => {
-            pending = false;
-            advance(sceneReady ? 100 : 90);
-            original.onLoad?.();
-        };
-        finishLoading.current = () => {
-            sceneReady = true;
-            if (!pending) advance(100);
-        };
+        finishLoading.current = () => advance(100);
         return () => {
             Object.assign(manager, original);
             gsap.killTweensOf(progress);

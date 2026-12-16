@@ -2,9 +2,13 @@ import { useMemo, useState } from 'react';
 import { useThree } from '@react-three/fiber';
 import { AdditiveBlending, SRGBColorSpace } from 'three';
 import { useTexture } from '@react-three/drei';
+import topics from '../../../../config/clinicalStudies.json';
 import { DEVICE_FACES } from '../../../../config/studioFaces';
 
 import { glassUniforms, glassVertex, glassFragment, glowVertex, glowFragment } from './glassDisplay';
+
+Object.values(DEVICE_FACES).forEach(group => useTexture.preload(group));
+topics.forEach(topic => useTexture.preload(topic.screen));
 
 const corners = new Float32Array([
     -1, -1, -1, -1, -1, 1, -1, 1, -1, -1, 1, 1, 1, -1, -1, 1, -1, 1, 1, 1, -1, 1, 1, 1,

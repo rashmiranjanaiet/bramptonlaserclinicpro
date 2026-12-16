@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import { useFrame, useThree } from '@react-three/fiber';
 import { PositionalAudio } from '@react-three/drei';
 import { MathUtils, Vector3 } from 'three';
@@ -10,6 +11,8 @@ import Terrace from './Terrace';
 import { Basket, Lanterns } from './Lanterns';
 import useLanternScroll from './useLanternScroll';
 import './rooftop.scss';
+
+preload('/textures/gallery/rooftop/services.webp', { as: 'image' });
 
 export default function GalleryRoom({ showRoom, onReady, isExiting, isWarmup }) {
     const { currentRoom, isTeleporting, overlayContent, openOverlay } = useScene();

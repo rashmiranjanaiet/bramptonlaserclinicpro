@@ -5,56 +5,56 @@
       "slug": "hair-removal",
       "name": "Laser Hair Removal",
       "description": "Explore laser hair removal for the face and body, with single sessions and packages for individual areas.",
-      "photo": "/treatments/01.png"
+      "photo": "/treatments/01.webp"
     },
     {
       "slug": "skin-rejuvenation",
       "name": "Skin Rejuvenation",
       "description": "Talk to the clinic about changes in skin tone, visible pigmentation and photofacial options.",
-      "photo": "/treatments/02.png"
+      "photo": "/treatments/02.webp"
     },
     {
       "slug": "lash-extensions",
       "name": "Lash Extensions",
       "description": "Choose a lash length and style with the clinic, from a subtle accent to a fuller lash line.",
-      "photo": "/treatments/03.png"
+      "photo": "/treatments/03.webp"
     },
     {
       "slug": "lash-lift",
       "name": "Lash Lift",
       "description": "A lift curls your natural lashes. Discuss the shape you prefer and how to care for your lashes afterwards.",
-      "photo": "/treatments/04.png"
+      "photo": "/treatments/04.webp"
     },
     {
       "slug": "microblading",
       "name": "Microblading",
       "description": "Explore eyebrow shaping with fine, hair-like strokes. Ask about brow mapping, colour and aftercare.",
-      "photo": "/treatments/05.png"
+      "photo": "/treatments/05.webp"
     },
     {
       "slug": "facial-vessels",
       "name": "Facial Vessels",
       "description": "Discuss visible facial vessels and ask which areas the clinic can treat.",
-      "photo": "/treatments/06.png"
+      "photo": "/treatments/06.webp"
     },
     {
       "slug": "skin-typing",
       "name": "Skin Typing",
       "description": "Ask how your skin type and history inform a consultation and treatment choices.",
-      "photo": "/treatments/07.png"
+      "photo": "/treatments/07.webp"
     },
     {
       "slug": "vascular-lesions",
       "name": "Vascular Lesions",
       "description": "Browse the clinic’s clinical studies on visible vessels and discuss your concerns with the team.",
-      "photo": "/treatments/08.png",
+      "photo": "/treatments/08.webp",
       "guide": "facial-vessels"
     },
     {
       "slug": "dermaloca-facials",
       "name": "Dermaloca Facials",
       "description": "Explore the clinic’s 60 and 75 minute facial options and discuss your skincare routine.",
-      "photo": "/treatments/09.png"
+      "photo": "/treatments/09.webp"
     }
   ],
   "guides": {
@@ -134,7 +134,7 @@
         }
       ],
       "hero": [
-        "/treatments/treatment-hair-hero.png"
+        "/treatments/treatment-hair-hero.webp"
       ],
       "illustration": {
         "photo": "/treatments/treatment-hair-animation.gif",
@@ -307,8 +307,8 @@
         }
       ],
       "hero": [
-        "/treatments/portrait-1.png",
-        "/treatments/portrait-2.png"
+        "/treatments/portrait-1.webp",
+        "/treatments/portrait-2.webp"
       ],
       "diagrams": [
         {
@@ -380,8 +380,8 @@
     },
     "lash-lift": {
       "hero": [
-        "/treatments/lift-open.png",
-        "/treatments/lift-closed.png"
+        "/treatments/lift-open.webp",
+        "/treatments/lift-closed.webp"
       ],
       "blocks": [
         {
@@ -393,8 +393,8 @@
     },
     "lash-extensions": {
       "hero": [
-        "/treatments/extensions-before.png",
-        "/treatments/extensions-after.png"
+        "/treatments/extensions-before.webp",
+        "/treatments/extensions-after.webp"
       ],
       "blocks": [
         {
@@ -406,8 +406,8 @@
     },
     "microblading": {
       "hero": [
-        "/treatments/mirrored-blonde.png",
-        "/treatments/blue-eyes.png"
+        "/treatments/mirrored-blonde.webp",
+        "/treatments/blue-eyes.webp"
       ],
       "blocks": [
         {

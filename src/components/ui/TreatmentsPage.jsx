@@ -90,8 +90,8 @@ function Overview({ close }) {
     return <dialog className="tr-overview" ref={ref} aria-label="Treatment overview" onCancel={close}>
         <div className="tr-portrait" aria-hidden="true" data-portrait={portrait}>
             <div className="tr-portrait-frame">
-                <img src="/treatments/web/overview-woman.png" alt="" data-active={portrait === 'women'} />
-                <img src="/treatments/web/overview-man.png" alt="" data-active={portrait === 'men'} />
+                <img src="/treatments/web/overview-woman.webp" alt="" data-active={portrait === 'women'} />
+                <img src="/treatments/web/overview-man.webp" alt="" data-active={portrait === 'men'} />
             </div>
             <span>Brampton Laser Clinic</span>
         </div>

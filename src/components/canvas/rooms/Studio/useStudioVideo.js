@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
+const posterUrl = '/clinical-studies/rose-loop.jpg';
+useTexture.preload(posterUrl);
+
 // The clip already contains the forward and reverse passes. Decoding stays
 // sequential even on mobile browsers without negative playback rates.
 export default function useStudioVideo(active) {
-    const poster = useTexture('/clinical-studies/rose-loop.jpg');
+    const poster = useTexture(posterUrl);
     const [frame, setFrame] = useState(null);
 
     useEffect(() => {

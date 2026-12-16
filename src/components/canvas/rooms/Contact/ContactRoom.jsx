@@ -9,8 +9,10 @@ import { useScene } from '../../../../context/SceneContext';
 import GalleryClouds from '../Gallery/GalleryClouds';
 import { useAchievements } from '../../../../context/AchievementsContext';
 import { useAudio } from '../../../../context/AudioManager';
-import { CLINIC_SIGNS } from '../../../../config/contactLinks';
 import { usePaintMaterial } from '../Gallery/usePaintMaterial';
+import { CLINIC_SIGNS } from '../../../../config/contactLinks';
+
+['faletopdown', 'molo', 'statek'].forEach(name => useTexture.preload('/textures/contact/' + name + '.webp'));
 
 const WAVE_LAYERS = 4;
 

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { Suspense, useState, useRef, useEffect } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Text, PositionalAudio, useTexture, Image, RoundedBox, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -10,6 +10,9 @@ import { isTouchDevice } from '../../../../utils/deviceDetect';
 import { useAudio } from '../../../../context/AudioManager';
 import { SKILL_BALLOONS } from '../../../../config/skillIcons';
 import prices from '../../../../config/priceList.json';
+
+useTexture.preload('/images/prices/sunset.webp');
+useTexture.preload('/images/prices/hero.webp');
 
 const _tempVec3 = new THREE.Vector3();
 const BALLOON_AUDIO_SETTINGS = { volume: 1, distance: 2, rolloff: 2 };
@@ -146,7 +149,7 @@ function SkyText({ children, ...props }) {
 }
 
 const IntroMilestone = ({ z, scrollProgressRef }) => {
-    const portrait = useTexture('/images/prices/hero.png', setSRGB);
+    const portrait = useTexture('/images/prices/hero.webp', setSRGB);
     // Refs for all animated elements
     const groupRef = useRef();
     const titleRef = useRef();
@@ -242,8 +245,14 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
     );
 };
 
-function PriceCard({ section, onView }) {
+// Distant card photos can download while the visitor flies past the intro.
+function PricePhoto({ section }) {
     const map = useTexture('/images/prices/' + section.image, setSRGB);
+    return <Image texture={map} position={[0, 0.44, 0.135]} scale={[3.14, 1.67]}
+        radius={0.13} transparent toneMapped={false} />;
+}
+
+function PriceCard({ section, onView }) {
     const [hovered, setHovered] = useState(false);
     const card = useRef();
     useCursor(hovered);
@@ -268,8 +277,7 @@ function PriceCard({ section, onView }) {
                 <meshMatcapMaterial color={hovered ? '#ff375b' : '#bc0d36'}
                     fog={false} toneMapped={false} transparent opacity={0.9} />
             </RoundedBox>
-            <Image texture={map} position={[0, 0.44, 0.135]} scale={[3.14, 1.67]}
-                radius={0.13} transparent toneMapped={false} />
+            <Suspense fallback={null}><PricePhoto section={section} /></Suspense>
             <SkyText position={[0, -0.68, 0.14]} fontSize={section.facial ? 0.19 : 0.31}
                 maxWidth={3.12} lineHeight={1} outlineWidth={0}>{section.title}</SkyText>
             <SkyText position={[0, -1.11, 0.14]} fontSize={0.21} letterSpacing={0.07}

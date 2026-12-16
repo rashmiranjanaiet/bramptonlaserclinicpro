@@ -3,9 +3,12 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import { MathUtils, Object3D } from 'three';
 import gsap from 'gsap';
+import { useScene } from '../../../context/SceneContext';
+import { prepareRoom } from '../rooms/roomModules';
 import { useAudio } from '../../../context/AudioManager';
 import { useAchievements } from '../../../context/AchievementsContext';
-import { ENTRY_Z } from '../../../config/clinicTour';
+import { preload } from 'react-dom';
+import { clinicScenes, ENTRANCE_PHOTO, ENTRY_Z } from '../../../config/clinicTour';
 import { UNIT, DISTANCE, origin, buildEntrance } from './clinicFacade';
 import { entranceLighting } from './entranceLighting';
 
@@ -70,8 +73,9 @@ function Petals({ motion }) {
 export default function EntranceDoors({ position, onComplete, ready }) {
     const { camera, size } = useThree();
     const { play } = useAudio();
+    const { initialRoom } = useScene();
     const { unlockAchievement } = useAchievements();
-    const photo = useTexture('/textures/entrance/champagne-clinic.png');
+    const photo = useTexture(ENTRANCE_PHOTO);
     const parts = useMemo(() => buildEntrance(), []);
     const material = useMemo(() => entranceLighting(photo), [photo]);
     const glass = useMemo(() => entranceLighting(photo, material.uniforms), [photo, material]);
@@ -112,6 +116,12 @@ export default function EntranceDoors({ position, onComplete, ready }) {
     const enter = useCallback(event => {
         if (event?.stopPropagation) event.stopPropagation();
         if (!ready || flight.current) return;
+        if (initialRoom) prepareRoom(initialRoom);
+        // Fetch the first slides during the walk through the front door.
+        preload('/images/clinic/logo.png', { as: 'image' });
+        preload('/images/clinic/pose-0.webp', { as: 'image' });
+        preload('/images/clinic/pose-1.webp', { as: 'image' });
+        preload('/images/clinic/' + clinicScenes[1].photo + '.webp', { as: 'image' });
         document.body.style.cursor = '';
         hovered.current = false;
         unlockAchievement('corridor_enter');
@@ -123,7 +133,7 @@ export default function EntranceDoors({ position, onComplete, ready }) {
             .to(camera.rotation, {y:0, duration:.8, ease:'power2.inOut'}, .3)
             .to(camera.position, {z: ENTRY_Z, y:.2, x:0, duration:1.8, ease:'power2.inOut'}, .3)
             .to(camera, {zoom:1, duration:1.3, ease:'power2.inOut', onUpdate:() => camera.updateProjectionMatrix()}, .3);
-    }, [camera,onComplete,ready,unlockAchievement,play]);
+    }, [camera,onComplete,ready,unlockAchievement,play,initialRoom]);
 
     useEffect(() => {
         const key = e => {

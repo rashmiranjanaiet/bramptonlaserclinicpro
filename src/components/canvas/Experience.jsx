@@ -1,9 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 
 import InfiniteCorridorManager from './corridor/InfiniteCorridorManager';
 import EntranceDoors from './entrance/EntranceDoors';
 import TeleportRoom from './corridor/TeleportRoom';
-import RoomWarmup from './corridor/RoomWarmup';
 import useInfiniteCamera from '../../hooks/useInfiniteCamera';
 import { useScene } from '../../context/SceneContext';
 
@@ -21,7 +21,7 @@ const ENTRANCE_DOORS_Z = 22;
  * 2. Click doors -> they open + camera flies through
  * 3. Behind doors: clinic welcome, services and corridor rooms
  */
-const Experience = ({ web, view, openWeb, isLoaded, onSceneReady, performanceTier, tourControls, onTourStep }) => {
+const Experience = ({ web, view, openWeb, isLoaded, onSceneReady, tourControls, onTourStep }) => {
     // Use SceneContext for room state
     const { hasEntered, markEntered, enterRoom, isTeleporting, isInRoom, overlayContent } = useScene();
 
@@ -56,17 +56,16 @@ const Experience = ({ web, view, openWeb, isLoaded, onSceneReady, performanceTie
         // console.log('Entering:', doorId);
     }, [enterRoom]);
 
-    // Optimization: Low tier has simpler lighting
-    const isLowTier = performanceTier === 'LOW';
+    // This frame runs only once the entrance and corridor have left Suspense.
+    const started = useRef(false);
+    useFrame(() => {
+        if (started.current) return;
+        started.current = true;
+        onSceneReady();
+    });
 
     return (
         <>
-            {/* === ROOM WARM-UP (pre-renders all rooms off-screen during preloader) === */}
-            {/* RoomWarmup mounts all 4 rooms 500 units below, compiles shaders via gl.compile(), 
-                then self-destructs and signals onSceneReady. This ensures both corridor segments
-                AND room shaders are pre-compiled before the user starts interacting. */}
-            <RoomWarmup onWarmupComplete={onSceneReady} isLowTier={isLowTier} />
-
             {/* === ENTRANCE DOORS (visible until entered) === */}
             {!hasEntered && (
                 <EntranceDoors

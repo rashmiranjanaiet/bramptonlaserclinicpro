@@ -1,7 +1,7 @@
 [
   {
     "title": "Hair Removal",
-    "image": "hair.png",
+    "image": "hair.webp",
     "rows": [
       [
         "Upper Lips",
@@ -32,7 +32,7 @@
   },
   {
     "title": "Arms & Legs",
-    "image": "arms-legs.png",
+    "image": "arms-legs.webp",
     "rows": [
       [
         "Underarms",
@@ -63,7 +63,7 @@
   },
   {
     "title": "Bikini & Body",
-    "image": "bikini-body.png",
+    "image": "bikini-body.webp",
     "rows": [
       [
         "Bikini Line",
@@ -94,7 +94,7 @@
   },
   {
     "title": "Stomach & Back",
-    "image": "stomach-back.png",
+    "image": "stomach-back.webp",
     "rows": [
       [
         "Stomach",
@@ -125,7 +125,7 @@
   },
   {
     "title": "Photo Facials & Skin Rejuvenation",
-    "image": "photo-facials.png",
+    "image": "photo-facials.webp",
     "rows": [
       [
         "Full Face",

@@ -6,11 +6,7 @@ import { Text } from '@react-three/drei';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Eagerly import room components - textures are preloaded during the preloader phase
-import GalleryRoom from '../rooms/Gallery/GalleryRoom';
-import StudioRoom from '../rooms/Studio/StudioRoom';
-import AboutRoom from '../rooms/About/AboutRoom';
-import ContactRoom from '../rooms/Contact/ContactRoom';
+import { GalleryRoom, StudioRoom, AboutRoom, ContactRoom } from '../rooms/roomModules';
 
 // Room configurations
 const ROOM_CONFIG = {

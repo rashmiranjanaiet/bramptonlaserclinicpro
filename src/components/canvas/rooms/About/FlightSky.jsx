@@ -114,7 +114,7 @@ function initializeSky(map) {
 }
 
 export function NeonGlider() {
-    const map = useTexture('/images/prices/sunset.png', initializeSky);
+    const map = useTexture('/images/prices/sunset.webp', initializeSky);
     const geometry = useMemo(() => wingGeometry(), []);
     const width = useThree(({ size }) => Math.min(4.35, 4.35 * size.width / size.height));
     return (
@@ -132,7 +132,7 @@ export function NeonGlider() {
 // The sunset stays behind the original moving world. Leave enough overscan for
 // the real camera to bank without exposing the edge of the photograph.
 export default function FlightSky() {
-    const map = useTexture('/images/prices/sunset.png', initializeSky);
+    const map = useTexture('/images/prices/sunset.webp', initializeSky);
     const aspect = useThree(({ size }) => size.width / size.height);
     const height = 2 * Math.tan(Math.PI / 6);
     return (

@@ -1,5 +1,6 @@
 import { useState, useCallback, useMemo, useRef } from 'react';
 import { getInitialRoomFromUrl } from '../hooks/useDocumentMeta';
+import { prepareRoom } from '../components/canvas/rooms/roomModules';
 import SceneContext from './SceneContext';
 
 export const SceneProvider = ({ children, startAtExit = false }) => {
@@ -70,6 +71,7 @@ export const SceneProvider = ({ children, startAtExit = false }) => {
     const teleportTo = useCallback((roomId) => {
         if (isTeleporting || roomId === currentRoom) return; // Prevent double teleport or same room
 
+        prepareRoom(roomId);
         setTeleportTarget(roomId);
         setIsTeleporting(true);
         setIsFastTeleport(true); // Enable fast teleport mode

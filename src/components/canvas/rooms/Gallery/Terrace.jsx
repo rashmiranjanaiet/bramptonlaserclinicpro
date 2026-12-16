@@ -5,6 +5,11 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const base = '/textures/gallery/rooftop/';
+const surfaces = ['/textures/corridor/spa/stone.webp', base + 'wood.webp'];
+const sky = [base + 'skyline.webp', base + 'cloud.webp', '/textures/gallery/bird_gray.webp'];
+const garden = [base + 'olive.webp', base + 'chaise.webp', base + 'fountain.webp'];
+[surfaces, sky, garden].forEach(group => useTexture.preload(group));
+
 const ground = -1.95;
 const railZ = -4.52;
 const pitch = 0.235;
@@ -81,7 +86,7 @@ function buildBalcony() {
 
 function Balcony() {
     const geometry = useMemo(() => buildBalcony(), []);
-    const [marble, wood] = useTexture(['/textures/corridor/spa/stone.webp', base + 'wood.webp']);
+    const [marble, wood] = useTexture(surfaces);
     const stone = useMemo(() => {
         const t = marble.clone();
         t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
@@ -139,11 +144,7 @@ function cityUV(shader) {
 }
 
 function Sky({ aspect, unit, still }) {
-    const [city, cloud, bird] = useTexture([
-        base + 'skyline.webp',
-        base + 'cloud.webp',
-        '/textures/gallery/bird_gray.webp',
-    ]);
+    const [city, cloud, bird] = useTexture(sky);
     const clouds = useRef(),
         flyer = useRef();
     const clock = useRef(0);
@@ -245,11 +246,7 @@ function Ripples({ width, height, still }) {
 }
 
 export default function Terrace({ aspect, unit, still }) {
-    const [olive, chaise, bowl] = useTexture([
-        base + 'olive.webp',
-        base + 'chaise.webp',
-        base + 'fountain.webp',
-    ]);
+    const [olive, chaise, bowl] = useTexture(garden);
     const size = Math.min(1, Math.max(0.44, aspect / 1.52));
     const w = 0.298 * size * unit * 3.48;
     const h = (w * bowl.image.height) / bowl.image.width;
