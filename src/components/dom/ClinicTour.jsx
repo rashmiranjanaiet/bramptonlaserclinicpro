@@ -31,7 +31,6 @@ function Welcome() {
         <header className="clinic-welcome">
             <div className="clinic-emblem"><img src="/images/clinic/logo.png" alt="" /></div>
             <h2><span>Brampton</span>{' '}<em>Laser Clinic</em></h2>
-            <p>Hello!</p>
         </header>
     );
 }
@@ -97,11 +96,11 @@ export default function ClinicTour({ step, controls }) {
         <section className="clinic-tour" aria-label="Brampton Laser Clinic services"
             onAnimationStart={onReveal} inert={step === null}>
             <div aria-live="polite" aria-atomic="true" className="sr-only">
-                {step !== null && (step === 0 ? 'Hello! Scroll to explore our services.' :
+                {step !== null && (step === 0 ? 'Scroll to explore our services.' :
                     `${step} of ${LAST_SERVICE}. ${clinicScenes[step].title || ''} ${clinicScenes[step].accent}. ${clinicScenes[step].description}`)}
             </div>
             {clinicScenes.map((scene, index) => (
-                <div key={scene.photo || 'hello'} className="clinic-scene" data-index={index}
+                <div key={scene.photo || 'welcome'} className="clinic-scene" data-index={index}
                     data-photo={scene.side} data-active={step === index} inert={step !== index}>
                     {index === 0 ? <Welcome /> : <Service scene={scene} />}
                     <Presenter scene={scene} index={index} />
